@@ -41,7 +41,7 @@ nativeDeclaration="uint16"
 # Sender Receiver Interface
 # =====================================================
 
-portIfPkg.createSenderReceiverInterface(
+brakePositionInterface = portIfPkg.createSenderReceiverInterface(
 "BrakePosition_I",
 autosar.element.DataElement(
 "BrakePosition",
@@ -79,6 +79,22 @@ behavior = swc.behavior
 
 runnable = behavior.createRunnable(
 "BrakeRunnable"
+)
+
+# =====================================================
+# Data Access
+# =====================================================
+
+behavior._createSendReceivePoint(
+swc.requirePorts[0],
+brakePositionInterface.dataElements[0],
+runnable
+)
+
+behavior._createSendReceivePoint(
+swc.providePorts[0],
+brakePositionInterface.dataElements[0],
+runnable
 )
 
 # =====================================================
